@@ -10,4 +10,6 @@ COPY . .
 RUN npm run build
 RUN npm install --global http-server
 
-CMD ["npx", "-y", "http-server", "-p", "8000", "/app/build"]
+# При старте контейнера копируем собранные файлы из /app/build
+# в папку /static, которая будет примонтирована как Docker volume
+CMD ["cp", "-r", "/app/build/.", "/static/"]
